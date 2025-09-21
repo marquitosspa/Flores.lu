@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda a la abeja</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>¡Ayuda a la abeja a encontrar la flor más bella!</h1>
+        <img src="bee.png" alt="Abeja pidiendo ayuda">
+        <p>La abeja necesita tu ayuda para encontrar la flor más bella. ¿La ayudarás?</p>
+        <div class="buttons">
+            <a href="no_ayudar.html" class="btn">No ayudar a la abeja</a>
+            <a href="ayudar.html" class="btn">Ayudar a la abeja</a>
+        </div>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="mensaje">Arma el rompecabezas más lindo del día de hoy</div>
+
+    <div id="puzzleContainer">
+        <!-- Aquí se mostrará el rompecabezas -->
+        <div class="puzzlePiece guideMark" style="background-position: 0px 0px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -100px 0px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -200px 0px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -300px 0px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: 0px -100px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -100px -100px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -200px -100px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -300px -100px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: 0px -200px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -100px -200px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -200px -200px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -300px -200px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: 0px -300px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -100px -300px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -200px -300px;"></div>
+        <div class="puzzlePiece guideMark" style="background-position: -300px -300px;"></div>
+    </div>
+
+    <div id="girasolesContainer">
+        <!-- Aquí se mostrarán los girasoles -->
+    </div>
+
+    <script>
+        function generateGirasoles() {
+            var girasolesContainer = document.getElementById('girasolesContainer');
+
+            // Crear varios girasoles y añadirlos al contenedor
+            for (var i = 0; i < 10; i++) {
+                var girasol = document.createElement('img');
+                girasol.src = 'girasol.png'; // URL de la imagen del girasol
+                girasol.className = 'girasol';
+                girasol.style.left = Math.random() * window.innerWidth + 'px'; // Posición horizontal aleatoria
+                girasol.style.top = Math.random() * window.innerHeight + 'px'; // Posición vertical aleatoria
+                girasolesContainer.appendChild(girasol);
+            }
+        }
+
+        // Llamar a la función para generar girasoles
+        generateGirasoles();
+
+        // Función para cambiar la posición de los girasoles cada 3 segundos
+        setInterval(function () {
+            var girasoles = document.querySelectorAll('.girasol');
+            girasoles.forEach(function (girasol) {
+                girasol.style.left = Math.random() * window.innerWidth + 'px'; // Nueva posición horizontal aleatoria
+                girasol.style.top = Math.random() * window.innerHeight + 'px'; // Nueva posición vertical aleatoria
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
